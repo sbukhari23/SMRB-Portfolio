@@ -138,11 +138,14 @@ function StaticImage({ src, alt }: { src: string; alt: string }) {
 }
 
 function ImageGrid({ images }: { images: string[] }) {
+  // Few images get a 2-column layout so each tile stays large and legible;
+  // a dense 9-tile set (like the old work-samples grid) still packs 3-wide.
+  const cols = images.length <= 4 ? "grid-cols-2" : "grid-cols-3";
   return (
-    <div className="grid h-full w-full grid-cols-3 gap-1 bg-surface p-1">
+    <div className={`grid h-full w-full ${cols} gap-1.5 bg-surface p-1.5`}>
       {images.map((src) => (
         <div key={src} className="relative overflow-hidden bg-line-soft">
-          <Image src={withBase(src)} alt="" fill sizes="160px" className="object-cover" />
+          <Image src={withBase(src)} alt="" fill sizes="320px" className="object-cover" />
         </div>
       ))}
     </div>

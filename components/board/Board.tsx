@@ -238,8 +238,23 @@ export function Board() {
               const left = chapter.camera.x - w / 2;
               const top = chapter.camera.y - h / 2;
               const isActive = idx === activeIndex;
+              // "The whole picture" (chapter 10) is a zoomed-out overview
+              // whose whole point is every frame fully visible and
+              // clickable at once, so it's exempt from the fade below.
+              const isOverview = activeChapter.id === "the-whole-picture";
               return (
-                <div key={chapter.id} className="absolute" style={{ left, top, width: w }}>
+                <div
+                  key={chapter.id}
+                  className="absolute transition-opacity duration-300"
+                  // Neighbouring chapters' frames and stickies sit on the
+                  // same shared board canvas, so at narrower viewports they
+                  // can visually land behind the active chapter's fixed-
+                  // position text column. Fading everything but the active
+                  // chapter keeps that text legible while still hinting at
+                  // the rest of the board (ANIMATION_SPEC.md "whole board"
+                  // feel), instead of fully hiding inactive frames.
+                  style={{ left, top, width: w, opacity: isActive || isOverview ? 1 : 0.22 }}
+                >
                   <button
                     type="button"
                     onClick={() => goToChapter(chapter.id)}
