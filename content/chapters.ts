@@ -129,7 +129,7 @@ export const chapters: Chapter[] = [
     frame: {
       type: "grid",
       label: "# work-samples/",
-      rect: { w: 380, h: 380 },
+      rect: { w: 640, h: 420 },
       images: Array.from({ length: 9 }, (_, i) => `/images/work-samples/${i + 1}.webp`),
     },
     stickies: [],

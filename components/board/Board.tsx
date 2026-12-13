@@ -243,7 +243,7 @@ export function Board() {
                   <button
                     type="button"
                     onClick={() => goToChapter(chapter.id)}
-                    className="block cursor-pointer border-0 bg-transparent p-0 text-left transition-opacity duration-150 hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-emerald"
+                    className="block w-full cursor-pointer border-0 bg-transparent p-0 text-left transition-opacity duration-150 hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-emerald"
                   >
                     {/* No aria-label: the frame's own visible text (filename, code)
                         becomes the accessible name, so it's never out of sync with
