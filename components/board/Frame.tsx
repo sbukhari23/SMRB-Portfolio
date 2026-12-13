@@ -145,7 +145,7 @@ function ImageGrid({ images }: { images: string[] }) {
     <div className={`grid h-full w-full ${cols} gap-1.5 bg-surface p-1.5`}>
       {images.map((src) => (
         <div key={src} className="relative overflow-hidden bg-line-soft">
-          <Image src={withBase(src)} alt="" fill sizes="320px" className="object-cover" />
+          <Image src={withBase(src)} alt="" fill sizes="320px" className="object-contain" />
         </div>
       ))}
     </div>
