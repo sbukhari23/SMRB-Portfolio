@@ -70,6 +70,7 @@ export function ChapterStack() {
             }}
             onOpenVideo={setVideoChapterId}
             onOpenMenu={() => setMenuOpen(true)}
+            onNavigateHash={(id) => document.getElementById(id)?.scrollIntoView({ block: "start" })}
           />
         ))}
         <p className="text-center font-mono text-xs text-muted">{footerLine}</p>
@@ -120,12 +121,14 @@ function ChapterSection({
   ref,
   onOpenVideo,
   onOpenMenu,
+  onNavigateHash,
 }: {
   chapter: Chapter;
   isFirst: boolean;
   ref: (el: HTMLElement | null) => void;
   onOpenVideo: (chapterId: string) => void;
   onOpenMenu: () => void;
+  onNavigateHash: (id: string) => void;
 }) {
   const firstSticky = chapter.stickies.find((s) => s.layer === "front") ?? chapter.stickies[0];
   const Heading = isFirst ? "h1" : "h2";
@@ -164,7 +167,13 @@ function ChapterSection({
           )}
         </div>
       )}
-      <ChapterActions chapterId={chapter.id} actions={chapter.actions} onOpenVideo={onOpenVideo} onOpenMenu={onOpenMenu} />
+      <ChapterActions
+        chapterId={chapter.id}
+        actions={chapter.actions}
+        onOpenVideo={onOpenVideo}
+        onOpenMenu={onOpenMenu}
+        onNavigateHash={onNavigateHash}
+      />
       {chapter.id === "lets-build" && <ContactLinks />}
     </section>
   );

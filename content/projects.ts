@@ -87,7 +87,8 @@ export const projects: Project[] = [
       { n: 3, title: "Stock valuation", detail: "Equipment and stock valued over time." },
       { n: 4, title: "Automated profit sharing", detail: "Partner profit-sharing workflows run automatically." },
     ],
-    reflections: null,
+    reflections:
+      "Co-building this taught me that every workplace has its own complexity that no generic tool fits. Understanding what the quarry actually needed, not what Excel already did, mattered more than any framework choice.",
   },
   {
     slug: "peer-support-hub",
@@ -126,7 +127,8 @@ export const projects: Project[] = [
       { n: 2, title: "Streaks", detail: "Habit tracking with daily streaks." },
       { n: 3, title: "Private matching", detail: "Screen names and private matching, since privacy was the deal-breaker." },
     ],
-    reflections: null,
+    reflections:
+      "Running the survey before writing a line of code was the right call. Privacy, not features, turned out to be the deal-breaker, so that is what I designed around first.",
   },
   {
     slug: "educonnect",
@@ -159,7 +161,8 @@ export const projects: Project[] = [
       { n: 1, title: "Study groups", detail: "Peer learning and collaborative study groups." },
       { n: 2, title: "Tutor marketplace", detail: "Verified tutor marketplace (verification method still TBC)." },
     ],
-    reflections: null,
+    reflections:
+      "Splitting frontend and backend across two people means agreeing on the shape of every screen and every API response before either of us can move. It is teaching me to think in contracts, not just components.",
   },
 ];
 

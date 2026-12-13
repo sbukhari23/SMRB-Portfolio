@@ -7,6 +7,13 @@ import { X } from "lucide-react";
 import { chapters } from "@/content/chapters";
 import { links } from "@/content/profile";
 
+// The 3 project chapters, surfaced first and under their own heading - the
+// single most important thing on a portfolio shouldn't have equal visual
+// weight with "Worlds in Unity" in a flat 11-item list.
+const WORK_CHAPTER_IDS = new Set(["built-for-a-quarry", "habits-together", "learning-connected"]);
+const workChapters = chapters.filter((c) => WORK_CHAPTER_IDS.has(c.id));
+const otherChapters = chapters.filter((c) => !WORK_CHAPTER_IDS.has(c.id));
+
 export function ChapterMenu({
   open,
   onClose,
@@ -57,40 +64,29 @@ export function ChapterMenu({
             <X aria-hidden="true" className="h-[18px] w-[18px]" />
           </button>
         </div>
-        <nav
-          aria-label="Chapters"
-          className="grid flex-1 grid-cols-1 gap-1 overflow-y-auto p-4 sm:flex-none sm:grid-cols-2"
-        >
-          {chapters.map((chapter) => {
-            const isCurrent = chapter.id === currentId;
-            return (
-              <a
+        <nav aria-label="Chapters" className="flex-1 overflow-y-auto p-4 sm:flex-none">
+          <p className="px-3 pb-1 font-mono text-[11px] uppercase tracking-wide text-emerald">The work</p>
+          <div className="grid grid-cols-1 gap-1 sm:grid-cols-2">
+            {workChapters.map((chapter) => (
+              <ChapterMenuLink
                 key={chapter.id}
-                href={`#${chapter.id}`}
-                aria-current={isCurrent ? "true" : undefined}
-                onClick={(event) => {
-                  if (onNavigate) {
-                    event.preventDefault();
-                    onNavigate(chapter.id);
-                  }
-                }}
-                className={clsx(
-                  "flex gap-3.5 rounded-lg p-3 text-ink no-underline transition-colors duration-150 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald",
-                  isCurrent ? "bg-emerald-tint outline outline-[1.5px] outline-emerald" : "hover:bg-line-soft/60"
-                )}
-              >
-                <span className={clsx("w-[22px] font-mono text-xs", isCurrent ? "text-emerald" : "text-muted")}>
-                  {String(chapter.n).padStart(2, "0")}
-                </span>
-                <span className="flex flex-col gap-0.5">
-                  <span className="font-serif text-2xl leading-none">{chapter.shortTitle}</span>
-                  <span className={clsx("text-xs", isCurrent ? "text-[#24493A]" : "text-muted")}>
-                    {isCurrent ? `You are here · ${chapter.menuLabel}` : chapter.menuLabel}
-                  </span>
-                </span>
-              </a>
-            );
-          })}
+                chapter={chapter}
+                isCurrent={chapter.id === currentId}
+                onNavigate={onNavigate}
+              />
+            ))}
+          </div>
+          <p className="px-3 pb-1 pt-5 font-mono text-[11px] uppercase tracking-wide text-muted">Everything else</p>
+          <div className="grid grid-cols-1 gap-1 sm:grid-cols-2">
+            {otherChapters.map((chapter) => (
+              <ChapterMenuLink
+                key={chapter.id}
+                chapter={chapter}
+                isCurrent={chapter.id === currentId}
+                onNavigate={onNavigate}
+              />
+            ))}
+          </div>
         </nav>
         <div className="hidden items-center justify-between border-t border-line-soft px-7 py-3.5 font-mono text-xs text-muted sm:flex">
           <span>↑ ↓ move · Enter open · Esc close</span>
@@ -128,5 +124,42 @@ export function ChapterMenu({
         </div>
       </div>
     </dialog>
+  );
+}
+
+function ChapterMenuLink({
+  chapter,
+  isCurrent,
+  onNavigate,
+}: {
+  chapter: (typeof chapters)[number];
+  isCurrent: boolean;
+  onNavigate?: (id: string) => void;
+}) {
+  return (
+    <a
+      href={`#${chapter.id}`}
+      aria-current={isCurrent ? "true" : undefined}
+      onClick={(event) => {
+        if (onNavigate) {
+          event.preventDefault();
+          onNavigate(chapter.id);
+        }
+      }}
+      className={clsx(
+        "flex gap-3.5 rounded-lg p-3 text-ink no-underline transition-colors duration-150 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald",
+        isCurrent ? "bg-emerald-tint outline outline-[1.5px] outline-emerald" : "hover:bg-line-soft/60"
+      )}
+    >
+      <span className={clsx("w-[22px] font-mono text-xs", isCurrent ? "text-emerald" : "text-muted")}>
+        {String(chapter.n).padStart(2, "0")}
+      </span>
+      <span className="flex flex-col gap-0.5">
+        <span className="font-serif text-2xl leading-none">{chapter.shortTitle}</span>
+        <span className={clsx("text-xs", isCurrent ? "text-[#24493A]" : "text-muted")}>
+          {isCurrent ? `You are here · ${chapter.menuLabel}` : chapter.menuLabel}
+        </span>
+      </span>
+    </a>
   );
 }

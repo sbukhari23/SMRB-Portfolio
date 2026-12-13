@@ -31,12 +31,16 @@ export function ChapterActions({
             </Button>
           );
         }
-        if (action.variant === "link") {
-          const href = action.href ?? "";
-          const isHash = href.startsWith("#");
-          const external = href.startsWith("http");
-          if (isHash) {
-            const hashId = href.slice(1);
+
+        // A hash href jumps within the board, which needs onNavigateHash to
+        // animate the desktop camera (or scroll the mobile stack) instead of
+        // a plain anchor jump - true for any variant, not just "link", so an
+        // "ink"/"outline" CTA can point within the page too (e.g. chapter
+        // 1's "See the work").
+        const isHash = (action.href ?? "").startsWith("#");
+        if (isHash) {
+          const hashId = action.href!.slice(1);
+          if (action.variant === "link") {
             return (
               <button
                 key={action.label}
@@ -48,6 +52,20 @@ export function ChapterActions({
               </button>
             );
           }
+          return (
+            <Button
+              key={action.label}
+              variant={action.variant}
+              arrow={action.variant === "ink" ? "internal" : "none"}
+              onClick={() => onNavigateHash?.(hashId)}
+            >
+              {action.label}
+            </Button>
+          );
+        }
+
+        if (action.variant === "link") {
+          const external = (action.href ?? "").startsWith("http");
           return (
             <a
               key={action.label}

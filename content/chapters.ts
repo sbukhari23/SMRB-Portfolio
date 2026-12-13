@@ -86,7 +86,10 @@ export const chapters: Chapter[] = [
       { value: "300+", label: "brand visuals designed at Book Cover Hub" },
       { value: "1", label: "client system in daily use, built with a partner" },
     ],
-    actions: [],
+    actions: [
+      { label: "See the work", href: "#built-for-a-quarry", variant: "ink" },
+      { label: "Get in touch", href: "#lets-build", variant: "outline" },
+    ],
     frame: {
       type: "code",
       label: "# Muneeb.tsx",
@@ -237,10 +240,10 @@ export const chapters: Chapter[] = [
     pullLine: "Planned stack: React, Tailwind, Node, Express, PostgreSQL, Socket.IO, WebRTC.",
     actions: [{ label: "Read the case study", href: "/work/educonnect", variant: "ink" }],
     frame: {
-      type: "card",
+      type: "image",
       label: "# EduConnect · work in progress",
       rect: { w: 600, h: 400 },
-      todo: "wireframe screens once there are any to show",
+      images: ["/images/educonnect-home.webp"],
     },
     stickies: [
       { text: "verified how?", layer: "front" },
