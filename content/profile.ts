@@ -60,31 +60,46 @@ export const education = {
 export type Certification = {
   course: string;
   issuer: string;
+  platform: string;
+  issuerLogo: string;
+  platformLogo: string;
   credentialUrl: string;
 };
 
 export const certifications: Certification[] = [
   {
     course: "React: The Complete Guide (incl. Next.js, Redux)",
-    issuer: "Academind by Maximilian Schwarzmuller, Udemy",
+    issuer: "Academind by Maximilian Schwarzmuller",
+    platform: "Udemy",
+    issuerLogo: "/images/academind_logo.jpg",
+    platformLogo: "/images/udemy_logo.png",
     credentialUrl:
       "https://www.udemy.com/certificate/UC-472061f6-571b-4e29-8d03-1309f24da789/",
   },
   {
     course: "HTML, CSS, and JavaScript for Web Developers",
-    issuer: "Johns Hopkins University, Coursera",
+    issuer: "Johns Hopkins University",
+    platform: "Coursera",
+    issuerLogo: "/images/john_hopkins_logo.jpg",
+    platformLogo: "/images/coursera_logo.png",
     credentialUrl:
       "https://www.coursera.org/account/accomplishments/verify/03LU769JBI8W",
   },
   {
     course: "Google AI (Professional Certificate)",
-    issuer: "Google, Coursera",
+    issuer: "Google",
+    platform: "Coursera",
+    issuerLogo: "/images/google_logo.jpg",
+    platformLogo: "/images/coursera_logo.png",
     credentialUrl:
       "https://www.coursera.org/account/accomplishments/specialization/certificate/58A2S3NFFVEJ",
   },
   {
     course: "AI for Everyone",
-    issuer: "DeepLearning.AI, Coursera",
+    issuer: "DeepLearning.AI",
+    platform: "Coursera",
+    issuerLogo: "/images/deeplearning_ai_logo.jpg",
+    platformLogo: "/images/coursera_logo.png",
     credentialUrl:
       "https://www.coursera.org/account/accomplishments/verify/CQDY4NO7S9P7",
   },
@@ -176,6 +191,7 @@ export type ExperienceEntry = {
   org: string;
   dates: string;
   note: string;
+  logo?: string;
 };
 
 export const developmentExperience: ExperienceEntry[] = [
@@ -184,6 +200,7 @@ export const developmentExperience: ExperienceEntry[] = [
     org: "Upwork (remote)",
     dates: "Ongoing",
     note: "First contract within 15 days of launching the account. Stats (jobs, rating, JSS): none to show yet.",
+    logo: "/images/upwork_logo.jpg",
   },
 ];
 
@@ -194,30 +211,35 @@ export const designExperience: ExperienceEntry[] = [
     org: "Book Cover Hub (remote)",
     dates: "Mar 2025 to Feb 2026",
     note: "Designed 300+ brand-aligned visuals for monthly articles, matching each to the article's tone and topic.",
+    logo: "/images/bookcoverhub_logo.jpg",
   },
   {
     role: "Marketing Intern",
     org: "Bayyinah Institute (remote)",
     dates: "Summer 2025 (from Jul 2025)",
     note: "Brand strategy, content writing and visual design for Quran-centered campaigns, including platform-specific copy and content calendars. Ended.",
+    logo: "/images/bayyinah_logo.jpg",
   },
   {
     role: "Summer Intern",
     org: "Alkhidmat Foundation Pakistan (remote)",
     dates: "Summer 2025",
     note: "Social media campaigns and influencer outreach for Youth Digital Summit 2025, researched impact across healthcare, education and disaster relief.",
+    logo: "/images/alkhidmat_foundation_pakistan_logo.jpg",
   },
   {
     role: "Marketing Executive",
     org: "NUST Character Building Society (now NUST Social Values Society), Islamabad",
     dates: "Dec 2024 to Jun 2025",
     note: "Event promotions and motivational campaigns for a university-wide audience, coordinated with administration, security and sponsorship teams.",
+    logo: "/images/ncbs_logo.jpg",
   },
   {
     role: "Newsletter Lead",
     org: "Ibn e Aadam (remote)",
     dates: "Nov 2024 to Feb 2025",
     note: "Researched, wrote and published 22 editions of a weekly email newsletter on character building, emotional wellbeing and reflective writing.",
+    logo: "/images/ibn_e_aadam_logo.jpg",
   },
 ];
 

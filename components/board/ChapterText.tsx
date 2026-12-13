@@ -7,6 +7,8 @@ import { PullLine } from "@/components/ui/PullLine";
 import { Stat } from "@/components/ui/Stat";
 import { ChapterActions } from "./ChapterActions";
 import { ContactLinks } from "./ContactLinks";
+import { RolesList } from "./RolesList";
+import { LearningPanel } from "./LearningPanel";
 
 export function ChapterText({
   chapter,
@@ -77,6 +79,16 @@ export function ChapterText({
       {chapter.id === "lets-build" && (
         <div data-animate>
           <ContactLinks />
+        </div>
+      )}
+      {chapter.id === "pixels-before-code" && (
+        <div data-animate>
+          <RolesList />
+        </div>
+      )}
+      {chapter.id === "engineering-properly" && (
+        <div data-animate>
+          <LearningPanel />
         </div>
       )}
     </div>

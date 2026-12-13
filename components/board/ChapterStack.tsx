@@ -7,6 +7,8 @@ import { Frame } from "./Frame";
 import { StickyNote } from "./StickyNote";
 import { ChapterActions } from "./ChapterActions";
 import { ContactLinks } from "./ContactLinks";
+import { RolesList } from "./RolesList";
+import { LearningPanel } from "./LearningPanel";
 import { PullLine } from "@/components/ui/PullLine";
 import { Stat } from "@/components/ui/Stat";
 import { Header } from "@/components/chrome/Header";
@@ -175,6 +177,8 @@ function ChapterSection({
         onNavigateHash={onNavigateHash}
       />
       {chapter.id === "lets-build" && <ContactLinks />}
+      {chapter.id === "pixels-before-code" && <RolesList />}
+      {chapter.id === "engineering-properly" && <LearningPanel />}
     </section>
   );
 }
